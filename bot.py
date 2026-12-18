@@ -8,7 +8,7 @@ class MyBot(discord.Client):
     async def on_ready(self):
         print(f"Bot aktif: {self.user}")
 
-        channel = self.get_channel(CHANNEL_ID)
+        channel = await self.fetch_channel(CHANNEL_ID)
 
         if channel is None:
             print("Kanal bulunamadı!")
